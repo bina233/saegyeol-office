@@ -33,8 +33,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.5;
-      padding: 16px 12px 44px;
+      line-height: 1.52;
+      padding: 16px 12px 48px;
     }
 
     .app {
@@ -43,7 +43,7 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 28px;
-      padding: 18px 16px 22px;
+      padding: 18px 16px 24px;
       box-shadow: var(--shadow);
     }
 
@@ -257,7 +257,7 @@
       font-weight: 600;
     }
 
-    /* Room Detail Panel */
+    /* Panels */
     .panel {
       display: none;
       animation: fadeIn 0.18s ease;
@@ -270,7 +270,7 @@
     }
 
     .section-title {
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 800;
       margin: 0 0 10px;
       display: flex;
@@ -278,29 +278,70 @@
       justify-content: space-between;
     }
 
+    .sub-heading {
+      font-size: 12px;
+      font-weight: 800;
+      color: #8c7a64;
+      letter-spacing: 0.03em;
+      margin: 16px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: var(--card-soft);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 600;
+    }
+
     .item-list {
       display: grid;
-      gap: 9px;
+      gap: 10px;
     }
 
     .item {
       background: var(--card-soft);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px 13px;
+      border-radius: 17px;
+      padding: 13px 14px;
     }
 
     .item-top {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .item-title {
       font-size: 13.5px;
       font-weight: 800;
+      line-height: 1.35;
     }
 
     .badge {
@@ -309,10 +350,12 @@
       padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .b-done { background: var(--teal-soft); color: var(--teal); }
     .b-wait { background: var(--amber-soft); color: var(--amber); }
     .b-info { background: var(--lilac-soft); color: #5e45a3; }
+    .b-warn { background: var(--rose-soft); color: var(--rose); }
 
     .item-desc {
       font-size: 12.5px;
@@ -320,17 +363,140 @@
       margin: 0;
     }
 
+    .detail-list {
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 5px;
+    }
+
+    .detail-list li {
+      font-size: 12px;
+      color: #4f463d;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      padding-top: 5px;
+      border-top: 1px dashed #e7dccb;
+    }
+
+    .detail-list li span.k {
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .detail-list li span.v {
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #e5d9c7;
+      color: #5a5046;
+    }
+
     .item-link {
       display: inline-block;
-      margin-top: 6px;
+      margin-top: 8px;
       font-size: 12px;
       font-weight: 700;
       color: var(--teal);
       text-decoration: none;
     }
 
+    /* Compact table & timeline */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .mini-table th, .mini-table td {
+      padding: 6px 4px;
+      border-bottom: 1px solid #eadfcd;
+    }
+
+    .mini-table th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .mini-table td.num {
+      text-align: right;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-table tr.total td {
+      border-bottom: none;
+      padding-top: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    details.queue-box {
+      margin-top: 8px;
+      background: #fff;
+      border: 1px solid #e7dccb;
+      border-radius: 13px;
+      padding: 8px 11px;
+    }
+
+    details.queue-box summary {
+      font-size: 12px;
+      font-weight: 800;
+      color: #4a4036;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.queue-box summary::-webkit-details-marker { display: none; }
+
+    .queue-items {
+      margin-top: 8px;
+      display: grid;
+      gap: 6px;
+      border-top: 1px dashed #eadfcd;
+      padding-top: 8px;
+    }
+
+    .q-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .q-row a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
     .footer-note {
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
       font-size: 11px;
       color: #978b7d;
@@ -347,7 +513,7 @@
           <div class="brand-sub">새결 비서실 · 4개 파트 가동 중</div>
         </div>
       </div>
-      <div class="snapshot-pill">SNAPSHOT · 11.29</div>
+      <div class="snapshot-pill">SNAPSHOT · 11.29 17:30</div>
     </header>
 
     <nav class="tabs" aria-label="비서실 파트">
@@ -361,11 +527,11 @@
     <section class="hero">
       <div class="eyebrow">— WORKSPACE</div>
       <h1>원님, 오늘 챙길 4개 파트가<br />준비돼 있어요</h1>
-      <p>지도 위 핀을 누르면 그 자리의 파트가 바로 열려요.</p>
+      <p>지도 위 핀을 누르면 그 자리의 상세 업무와 체크리스트가 열려요.</p>
       <div class="chips">
-        <span class="chip"><span class="dot" style="background:#1d7a6e"></span>가동 4파트</span>
-        <span class="chip"><span class="dot" style="background:#c27829"></span>확인 대기 3건</span>
-        <span class="chip"><span class="dot" style="background:#8b72cf"></span>내일 10시 #5 발행</span>
+        <span class="chip"><span class="dot" style="background:#1d7a6e"></span>블로그 #4 발행 완료</span>
+        <span class="chip"><span class="dot" style="background:#c27829"></span>결정 대기 4건</span>
+        <span class="chip"><span class="dot" style="background:#8b72cf"></span>내일 10시 #5 글라스킹</span>
       </div>
     </section>
 
@@ -382,168 +548,340 @@
         <button class="pin pin-memo" data-tab="memo">📝 메모·보관함</button>
       </div>
       <div class="map-foot">
-        <span>오늘 완료 · #4 발행 / #14 임시저장</span>
+        <span>오늘 완료 · #4 그라셋 발행 / #14 테이블핏 임시저장</span>
         <span>11.29 기준</span>
       </div>
     </section>
 
-    <!-- 오피스 (전체 요약) -->
+    <!-- 1. 오피스 (전체 요약) -->
     <section class="panel active" id="panel-office">
       <div class="section-title">
         <span>📌 오늘 한눈에 보기</span>
       </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-num">4 / 14편</div>
+          <div class="kpi-label">키엘 발행 / 작성</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">99.4만원</div>
+          <div class="kpi-label">박수연님 견적(VAT)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-num">3현장</div>
+          <div class="kpi-label">드라이브 사진 대기</div>
+        </div>
+      </div>
+
       <div class="item-list">
         <div class="item" onclick="switchTab('blog')" style="cursor:pointer">
           <div class="item-top">
             <span class="item-title">🧴 블로그·마케팅실</span>
-            <span class="badge b-done">#4 발행 완료</span>
+            <span class="badge b-done">정상 가동</span>
           </div>
-          <p class="item-desc">오전 10시 키엘 그라셋 자동 발행 완료 · #14 테이블핏 임시저장 완료 · 내일 #5 글라스킹 예정</p>
+          <p class="item-desc">#1~#4 발행 완료 · #5~#12 자동 발행 대기 중 · #13 코베트 &amp; #14 테이블핏 임시저장 완료. 내일 오전 7시 #15 초안, 10시 #5 발행 예정.</p>
         </div>
+
         <div class="item" onclick="switchTab('consult')" style="cursor:pointer">
           <div class="item-top">
             <span class="item-title">🧹 상담·견적실</span>
-            <span class="badge b-wait">진행 결정 대기</span>
+            <span class="badge b-wait">결정 2건</span>
           </div>
-          <p class="item-desc">박수연님 견적서(904,000원 / VAT 포함 994,400원) 발송·예약 준비 여부 및 현장 사진 3건 초안 대기</p>
+          <p class="item-desc">박수연님 견적서(904,000원 / VAT 포함 994,400원) 발송 여부 &amp; 드라이브 현장 3건(화성·부천·의정부) 3채널 초안 선작성 여부 대기.</p>
         </div>
+
         <div class="item" onclick="switchTab('ad')" style="cursor:pointer">
           <div class="item-top">
             <span class="item-title">📢 네이버 광고실</span>
-            <span class="badge b-info">연동 준비</span>
+            <span class="badge b-info">리포트 대기</span>
           </div>
-          <p class="item-desc">네이버 플레이스·검색광고 리포트나 캡처 주시면 키워드·예산 효율을 매일 자동 정리해 드려요.</p>
+          <p class="item-desc">인천·경기·서울 전지역 타겟 기준 세팅 준비 완료. 광고관리자 캡처나 엑셀 주시면 일별 효율·키워드 점검표 바로 띄워 드려요.</p>
         </div>
+
         <div class="item" onclick="switchTab('memo')" style="cursor:pointer">
           <div class="item-top">
             <span class="item-title">📝 메모·보관함</span>
             <span class="badge b-info">정리 완료</span>
           </div>
-          <p class="item-desc">노션 SNS·블로그 스킬 92페이지 저장 완료 · 구글 드라이브 쇼츠 4편 공개 상태 확인 필요</p>
+          <p class="item-desc">노션 SNS·블로그 스킬 92페이지 저장 완료. 드라이브 쇼츠 4편 비공개 전환 여부 확인 필요 · 자동매매 개선안 보류 중.</p>
         </div>
       </div>
-    </section>
 
-    <!-- 블로그·마케팅실 -->
-    <section class="panel" id="panel-blog">
-      <div class="section-title">
-        <span>🧴 블로그·마케팅실</span>
-        <span class="badge b-done">정상 가동</span>
+      <div class="sub-heading">
+        <span>✅ 원님 확인만 남았어요</span>
+        <span>4건</span>
       </div>
       <div class="item-list">
         <div class="item">
-          <div class="item-top">
-            <span class="item-title">[세제 가이드 #4] 키엘 그라셋 발행</span>
-            <span class="badge b-done">11.29 10:01</span>
-          </div>
-          <p class="item-desc">오늘 오전 10시 예약 발행 완료 (카테고리: 청소 꿀팁 · 대표사진·상담안내 블록 적용)</p>
-          <a class="item-link" href="https://blog.naver.com/sg-cleanworks/224496665115" target="_blank" rel="noopener">블로그 글 바로 열기 →</a>
-        </div>
-        <div class="item">
-          <div class="item-top">
-            <span class="item-title">[세제 가이드 #14] 키엘 테이블핏 임시저장</span>
-            <span class="badge b-done">11.29 09:50</span>
-          </div>
-          <p class="item-desc">#13 코베트·#14 테이블핏 임시저장 완료. 10시 자동 발행 대기열(#12 다음) 편입 여부 결정 대기</p>
-        </div>
-        <div class="item">
-          <div class="item-top">
-            <span class="item-title">다음 자동 발행 · #5 키엘 글라스킹</span>
-            <span class="badge b-info">내일 10:00</span>
-          </div>
-          <p class="item-desc">매일 오전 7시 신규 초안 1편 전달 · 오전 10시 임시저장 1편 자동 발행</p>
-        </div>
-        <div class="item">
-          <div class="item-top">
-            <span class="item-title">에어컨 분해청소 제품별 블로그 초안</span>
-            <span class="badge b-wait">사진 전달 대기</span>
-          </div>
-          <p class="item-desc">구글 드라이브에 압축 푼 폴더 올라오면 기계별 초안 작성 예정 (입주청소 병행 문구 포함)</p>
+          <ul class="detail-list" style="margin-top:0">
+            <li style="border-top:none; padding-top:0"><span class="k">블로그</span><span class="v">#13·#14를 12/8 이후 자동발행 넣을까요?</span></li>
+            <li><span class="k">견적서</span><span class="v">박수연님 발송 &amp; 예약 준비 입력할까요?</span></li>
+            <li><span class="k">현장글</span><span class="v">화성·부천·의정부 3채널 초안 먼저 쓸까요?</span></li>
+            <li><span class="k">드라이브</span><span class="v">에어컨 폴더 업로드 &amp; 쇼츠 4편 비공개 전환</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- 상담·견적실 -->
+    <!-- 2. 블로그·마케팅실 -->
+    <section class="panel" id="panel-blog">
+      <div class="section-title">
+        <span>🧴 블로그·마케팅실</span>
+        <span class="badge b-done">매일 07시·10시</span>
+      </div>
+
+      <div class="item-list">
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">⚙️ 자동화 루틴 &amp; 작성 기준</span>
+            <span class="badge b-info">노션 기준</span>
+          </div>
+          <p class="item-desc">노션에 저장한 SNS·블로그 스킬 기준으로 매일 초안과 발행을 돌려요.</p>
+          <ul class="detail-list">
+            <li><span class="k">매일 07:00</span><span class="v">신규 키엘 세제 초안 + 966×966 썸네일</span></li>
+            <li><span class="k">매일 10:00</span><span class="v">임시저장함 1편 자동 발행 (카테고리: 청소 꿀팁)</span></li>
+            <li><span class="k">필수 규칙</span><span class="v">공식 스펙·주의 재질·출처 2중 표기·상담안내 블록</span></li>
+            <li><span class="k">보호 항목</span><span class="v">[보관용] 테마 버튼 이미지 절대 수정·발행 금지</span></li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">✅ 발행 완료 · 키엘 #1 ~ #4</span>
+            <span class="badge b-done">4편 라이브</span>
+          </div>
+          <p class="item-desc">오늘 오전 10시 1분 <b>#4 키엘 그라셋</b>까지 정상 발행됐어요.</p>
+          <div class="queue-items" style="margin-top:10px">
+            <div class="q-row">
+              <span><b>#1 키엘 토네이도</b> · 기준 스타일</span>
+              <a href="https://blog.naver.com/sg-cleanworks/224493445510" target="_blank" rel="noopener">열기 →</a>
+            </div>
+            <div class="q-row">
+              <span><b>#2 키엘 사니칼</b> · 11.27 07:03</span>
+              <a href="https://blog.naver.com/sg-cleanworks/224494034508" target="_blank" rel="noopener">열기 →</a>
+            </div>
+            <div class="q-row">
+              <span><b>#3 키엘 칼리넥스</b> · 11.28 10:04</span>
+              <a href="https://blog.naver.com/sg-cleanworks/224495600723" target="_blank" rel="noopener">열기 →</a>
+            </div>
+            <div class="q-row">
+              <span><b>#4 키엘 그라셋</b> · 11.29 10:01</span>
+              <a href="https://blog.naver.com/sg-cleanworks/224496665115" target="_blank" rel="noopener">열기 →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">⏳ 오전 10시 자동 발행 대기열 (#5 ~ #12)</span>
+            <span class="badge b-info">내일 #5</span>
+          </div>
+          <p class="item-desc">임시저장함에 8편 모두 올라가 있고, 매일 1편씩 순서대로 발행돼요.</p>
+          <details class="queue-box" open>
+            <summary>대기열 8편 일정 펼치기 / 접기 <span>11.30 ~ 12.07</span></summary>
+            <div class="queue-items">
+              <div class="q-row"><span><b>#5 키엘 글라스킹</b> (유리·거울)</span><span>11.30 (월) 10:00</span></div>
+              <div class="q-row"><span><b>#6 키엘 글라스퀸</b> (광택 유리)</span><span>12.01 (화) 10:00</span></div>
+              <div class="q-row"><span><b>#7 키엘 토르반</b> (다목적 농축)</span><span>12.02 (수) 10:00</span></div>
+              <div class="q-row"><span><b>#8 키엘 파케토-클린</b> (강마루 영상)</span><span>12.03 (목) 10:00</span></div>
+              <div class="q-row"><span><b>#9 키엘 산텍스</b> (산성 스케일)</span><span>12.04 (금) 10:00</span></div>
+              <div class="q-row"><span><b>#10 키엘 피노셋</b> (소나무 방향제)</span><span>12.05 (토) 10:00</span></div>
+              <div class="q-row"><span><b>#11 키엘 제트</b> (살균 탈취)</span><span>12.06 (일) 10:00</span></div>
+              <div class="q-row"><span><b>#12 키엘 엑손포르테</b> (강력 기름때)</span><span>12.07 (월) 10:00</span></div>
+            </div>
+          </details>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">📝 임시저장 완료 · 대기열 편입 대기</span>
+            <span class="badge b-wait">확인 필요</span>
+          </div>
+          <p class="item-desc">임시저장은 마쳤고, #12 다음(12.08~) 자동 발행에 넣을지 결정만 남았어요.</p>
+          <ul class="detail-list">
+            <li><span class="k">#13 키엘 코베트</span><span class="v">11.28 10:19 임시저장 (비녹스 에코 대체)</span></li>
+            <li><span class="k">#14 키엘 테이블핏</span><span class="v">11.29 09:50 임시저장 (스티커·잉크 제거)</span></li>
+            <li><span class="k">내일 07:00 신규</span><span class="v">#15 키엘 세제부터 이어서 초안 작성</span></li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">❄️ 에어컨 분해청소 &amp; 3채널 현장 제작</span>
+            <span class="badge b-wait">자료 대기</span>
+          </div>
+          <p class="item-desc">사진이 오면 블로그·인스타·스레드 3채널을 한 번에 맞춰 드려요.</p>
+          <ul class="detail-list">
+            <li><span class="k">에어컨 분해청소</span><span class="v">기계(폴더)별 초안 + 입주청소 병행 문구</span></li>
+            <li><span class="k">블로그 기준</span><span class="v">전후 동일 구도 2칸 콜라주 · 임시저장</span></li>
+            <li><span class="k">인스타 기준</span><span class="v">3:4 (1080×1440) 단독 슬라이드 + 캡션</span></li>
+            <li><span class="k">스레드 기준</span><span class="v">현장 스토리 본문 + 첫댓글 상담 유도</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 상담·견적실 -->
     <section class="panel" id="panel-consult">
       <div class="section-title">
         <span>🧹 상담·견적실</span>
         <span class="badge b-wait">확인 2건</span>
       </div>
+
       <div class="item-list">
         <div class="item">
           <div class="item-top">
-            <span class="item-title">박수연님 견적서 (SG-6E6E69414D)</span>
-            <span class="badge b-wait">발송 대기</span>
+            <span class="item-title">📄 박수연님 견적서 (SG-6E6E69414D)</span>
+            <span class="badge b-wait">발송·입력 대기</span>
           </div>
-          <p class="item-desc">904,000원(VAT 포함 994,400원, 비확장 추가 반영) 작성 완료 · 고객 발송 및 관리자 페이지 예약 준비 입력 대기</p>
+          <p class="item-desc">32평 · 2003년 구축 · 방 3 · 화장실 2 · 베란다 2(비확장 포함) · 부분 인테리어 현장 기준으로 PNG·PDF 제작까지 마쳤어요.</p>
+          <table class="mini-table">
+            <thead>
+              <tr><th>항목</th><th style="text-align:right">금액 (원)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>기본 입주청소 (32평 × 27,000원)</td><td class="num">864,000</td></tr>
+              <tr><td>비확장 베란다 추가</td><td class="num">40,000</td></tr>
+              <tr><td>붙박이장 추가 (제외 반영)</td><td class="num">0</td></tr>
+              <tr><td>공급가액 소계</td><td class="num">904,000</td></tr>
+              <tr><td>부가세 (VAT 10%)</td><td class="num">90,400</td></tr>
+              <tr class="total"><td>총 견적 금액 (VAT 포함)</td><td class="num">994,400</td></tr>
+            </tbody>
+          </table>
+          <ul class="detail-list">
+            <li><span class="k">견적서 푸터</span><span class="v">새결클린웍스 | 공동대표 윤승원</span></li>
+            <li><span class="k">남은 단계</span><span class="v">고객 발송 여부 &amp; 관리자 '예약 준비' 입력</span></li>
+          </ul>
         </div>
+
         <div class="item">
           <div class="item-top">
-            <span class="item-title">드라이브 현장 사진 3건 (블로그·인스타·스레드)</span>
+            <span class="item-title">📸 드라이브 현장 사진 3건 (3채널 대기)</span>
             <span class="badge b-wait">작성 여부 대기</span>
           </div>
-          <p class="item-desc">11/15 화성 34평 · 11/17 부천 20평 · 11/20 의정부 20평 전·중·후 사진 확인됨</p>
+          <p class="item-desc">공유 드라이브에 전·중·후 사진과 영상이 모두 준비돼 있어요. 허락하시면 블로그·인스타·스레드 초안을 바로 뽑아 둘게요.</p>
+          <ul class="detail-list">
+            <li><span class="k">11/15 현장</span><span class="v">화성 34평 (전·중·후 사진 확보)</span></li>
+            <li><span class="k">11/17 현장</span><span class="v">부천 20평 (전·중·후 사진 확보)</span></li>
+            <li><span class="k">11/20 현장</span><span class="v">의정부 20평 (전·중·후 사진 확보)</span></li>
+            <li><span class="k">편집 원칙</span><span class="v">개인정보 크롭/제외 (모자이크 사용 안 함)</span></li>
+          </ul>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">🏢 공식 채널 &amp; 브랜드 표기 기준</span>
+            <span class="badge b-done">기준 고정</span>
+          </div>
+          <ul class="detail-list" style="margin-top:0">
+            <li style="border-top:none; padding-top:0"><span class="k">서비스 권역</span><span class="v">인천 · 경기 · 서울 전지역</span></li>
+            <li><span class="k">대표 표기</span><span class="v">대표 / 대표진 / 공동대표 윤승원</span></li>
+            <li><span class="k">공식 홈페이지</span><span class="v">sg-cleanworks.com</span></li>
+            <li><span class="k">인스타그램</span><span class="v">@saegyeol_comperny</span></li>
+          </ul>
+          <a class="item-link" href="http://pf.kakao.com/_xkQjrX/chat" target="_blank" rel="noopener">카카오톡 상담 채널 열기 →</a>
         </div>
       </div>
     </section>
 
-    <!-- 네이버 광고실 -->
+    <!-- 4. 네이버 광고실 -->
     <section class="panel" id="panel-ad">
       <div class="section-title">
         <span>📢 네이버 광고실</span>
         <span class="badge b-info">세팅 가능</span>
       </div>
+
       <div class="item-list">
         <div class="item">
           <div class="item-top">
-            <span class="item-title">네이버 검색광고 · 플레이스 광고 관리</span>
+            <span class="item-title">📊 광고 리포트 자동 분석 준비</span>
             <span class="badge b-info">자료 대기</span>
           </div>
-          <p class="item-desc">광고관리자 화면 캡처나 리포트 엑셀을 주시면 일별 소진액, 클릭단가(CPC), 전환 키워드를 아침 브리핑과 이 탭에 자동 반영할 수 있어요.</p>
+          <p class="item-desc">네이버 검색광고·플레이스 광고 관리자 화면 캡처나 엑셀 리포트를 주시면 아래 항목을 정리해 드려요.</p>
+          <ul class="detail-list">
+            <li><span class="k">예산·단가</span><span class="v">일 소진액 · 평균 클릭단가(CPC) · 클릭률(CTR)</span></li>
+            <li><span class="k">키워드 분류</span><span class="v">문의 전환 키워드 vs 비용 소모 키워드</span></li>
+            <li><span class="k">업데이트 주기</span><span class="v">자료 주실 때마다 아침 브리핑 + 이 탭 반영</span></li>
+          </ul>
         </div>
+
         <div class="item">
           <div class="item-top">
-            <span class="item-title">지역 타겟 키워드 점검</span>
+            <span class="item-title">🎯 핵심 권역 · 추천 키워드 맵</span>
             <span class="badge b-info">인천·경기·서울</span>
           </div>
-          <p class="item-desc">새결클린웍스 핵심 권역(인천·경기·서울 전지역) 입주청소·이사청소·에어컨 분해청소 키워드 확장 가능</p>
+          <p class="item-desc">새결클린웍스 강점(독일 키엘 세제·에어컨 분해청소 병행·대표진 직영)이 드러나는 조합이에요.</p>
+          <div class="tag-row">
+            <span class="tag">입주청소</span>
+            <span class="tag">이사청소</span>
+            <span class="tag">신축 입주청소</span>
+            <span class="tag">부분 인테리어 청소</span>
+            <span class="tag">입주청소 에어컨 분해청소</span>
+            <span class="tag">키엘 세제 입주청소</span>
+            <span class="tag">인천·화성·부천·의정부 입주청소</span>
+          </div>
+        </div>
+
+        <div class="item">
+          <div class="item-top">
+            <span class="item-title">🔗 블로그 ↔ 플레이스 유입 연계</span>
+            <span class="badge b-done">가동 중</span>
+          </div>
+          <p class="item-desc">매일 10시 발행되는 키엘 세제 가이드가 정보성 검색 유입을 만들고, 하단 상담 블록이 카카오톡·전화로 이어지도록 구성돼 있어요.</p>
         </div>
       </div>
     </section>
 
-    <!-- 메모·보관함 -->
+    <!-- 5. 메모·보관함 -->
     <section class="panel" id="panel-memo">
       <div class="section-title">
         <span>📝 메모·보관함</span>
         <span class="badge b-info">연결됨</span>
       </div>
+
       <div class="item-list">
         <div class="item">
           <div class="item-top">
-            <span class="item-title">노션 · 새결클린웍스 SNS·블로그 스킬 모음</span>
+            <span class="item-title">📚 노션 · SNS·블로그 스킬 통합본</span>
             <span class="badge b-done">92페이지 저장</span>
           </div>
-          <p class="item-desc">블로그·인스타·스레드 작성 기준을 노션에 통합 저장 완료</p>
+          <p class="item-desc">앞으로 모든 블로그·인스타·스레드 글은 노션에 올린 기준을 보고 작성해요.</p>
+          <ul class="detail-list">
+            <li><span class="k">구성 내역</span><span class="v">정리본 3 · 블로그 44 · 스레드 6 · 인스타 35</span></li>
+            <li><span class="k">미포함 확인</span><span class="v">개별 키엘 #1~#14 초안 노션 백업 여부</span></li>
+          </ul>
           <a class="item-link" href="https://app.notion.com/p/2cba726fc86180ce93a8fb10df271f27" target="_blank" rel="noopener">노션 페이지 열기 →</a>
         </div>
+
         <div class="item">
           <div class="item-top">
-            <span class="item-title">구글 드라이브 · 쇼츠 영상 4편 공개 상태</span>
+            <span class="item-title">🎬 구글 드라이브 · 공개 영상 &amp; 에셋 점검</span>
             <span class="badge b-wait">비공개 전환 확인</span>
           </div>
-          <p class="item-desc">0929.mp4 · 1004.mp4 · 1005.mp4 · 하루한집 쇼츠가 링크 공개 상태입니다.</p>
+          <p class="item-desc">현재 쇼츠 영상 4편이 '링크가 있는 모든 사용자' 공개 상태예요. 외부 공유용이 아니면 비공개로 바꿀지 확인이 필요해요.</p>
+          <ul class="detail-list">
+            <li><span class="k">공개 영상 4편</span><span class="v">0929 · 1004 · 1005 · 하루한집 쇼츠.mp4</span></li>
+            <li><span class="k">보관 에셋</span><span class="v">마스코트 캐릭터 시트 (승원 · 병재)</span></li>
+          </ul>
         </div>
+
         <div class="item">
           <div class="item-top">
-            <span class="item-title">보류 메모 · 자동매매 개선안</span>
-            <span class="badge b-info">보류 중</span>
+            <span class="item-title">☀️ 아침 브리핑 &amp; 보류 작업 규칙</span>
+            <span class="badge b-info">규칙 적용 중</span>
           </div>
-          <p class="item-desc">beyoungjae/claude-ai-againt 개선안은 재개 지시 전까지 보류 상태로 보관 중</p>
+          <ul class="detail-list" style="margin-top:0">
+            <li style="border-top:none; padding-top:0"><span class="k">아침 스캔</span><span class="v">매일 05:47 날씨·드라이브·노션·GitHub 점검</span></li>
+            <li><span class="k">작업 환경</span><span class="v">원님 PC는 윈도우 (Mac 기준 안내 제외)</span></li>
+            <li><span class="k">제외 규칙</span><span class="v">coin-trading 저장소 별도 지시 전까지 미조회</span></li>
+            <li><span class="k">보류 작업</span><span class="v">claude-ai-againt 자동매매 · 쿠팡 구매 후기</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <div class="footer-note">매일 아침 브리핑(05:47)마다 여름이가 최신 현황으로 자동 업데이트합니다.</div>
+    <div class="footer-note">매일 아침 브리핑(05:47) 및 주요 작업 완료 시 여름이가 최신 내용으로 업데이트합니다.</div>
   </main>
 
   <script>
