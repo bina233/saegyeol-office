@@ -419,6 +419,33 @@
       text-decoration: none;
     }
 
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .quick-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid #e5d9c7;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .quick-link span.arrow {
+      color: var(--teal);
+      font-weight: 800;
+    }
+
     /* Compact table & timeline */
     .mini-table {
       width: 100%;
@@ -513,7 +540,7 @@
           <div class="brand-sub">새결 비서실 · 4개 파트 가동 중</div>
         </div>
       </div>
-      <div class="snapshot-pill">SNAPSHOT · 11.29 17:30</div>
+      <div class="snapshot-pill">SNAPSHOT · 11.29 17:52</div>
     </header>
 
     <nav class="tabs" aria-label="비서실 파트">
@@ -606,6 +633,17 @@
           </div>
           <p class="item-desc">노션 SNS·블로그 스킬 92페이지 저장 완료. 드라이브 쇼츠 4편 비공개 전환 여부 확인 필요 · 자동매매 개선안 보류 중.</p>
         </div>
+      </div>
+
+      <div class="sub-heading">
+        <span>🔗 바로가기</span>
+        <span>새결클린웍스</span>
+      </div>
+      <div class="link-grid" style="margin-top:0; margin-bottom:14px;">
+        <a class="quick-link" href="https://sg-cleanworks.com" target="_blank" rel="noopener"><span>🌐 공식 홈페이지</span><span class="arrow">→</span></a>
+        <a class="quick-link" href="https://www.sg-cleanworks.com/admin" target="_blank" rel="noopener"><span>🛠️ 관리자 페이지</span><span class="arrow">→</span></a>
+        <a class="quick-link" href="https://blog.naver.com/sg-cleanworks" target="_blank" rel="noopener"><span>🧴 네이버 블로그</span><span class="arrow">→</span></a>
+        <a class="quick-link" href="http://pf.kakao.com/_xkQjrX/chat" target="_blank" rel="noopener"><span>💬 카카오톡 상담</span><span class="arrow">→</span></a>
       </div>
 
       <div class="sub-heading">
@@ -777,9 +815,15 @@
           <ul class="detail-list" style="margin-top:0">
             <li style="border-top:none; padding-top:0"><span class="k">서비스 권역</span><span class="v">인천 · 경기 · 서울 전지역</span></li>
             <li><span class="k">대표 표기</span><span class="v">대표 / 대표진 / 공동대표 윤승원</span></li>
-            <li><span class="k">공식 홈페이지</span><span class="v">sg-cleanworks.com</span></li>
-            <li><span class="k">인스타그램</span><span class="v">@saegyeol_comperny</span></li>
+            <li><span class="k">공식 홈페이지</span><span class="v"><a href="https://sg-cleanworks.com" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">sg-cleanworks.com →</a></span></li>
+            <li><span class="k">관리자 페이지</span><span class="v"><a href="https://www.sg-cleanworks.com/admin" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">sg-cleanworks.com/admin →</a></span></li>
+            <li><span class="k">네이버 블로그</span><span class="v"><a href="https://blog.naver.com/sg-cleanworks" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">blog.naver.com/sg-cleanworks →</a></span></li>
+            <li><span class="k">인스타그램</span><span class="v"><a href="https://www.instagram.com/saegyeol_comperny" target="_blank" rel="noopener" style="color:var(--teal); text-decoration:none;">@saegyeol_comperny →</a></span></li>
           </ul>
+          <div class="link-grid">
+            <a class="quick-link" href="https://sg-cleanworks.com" target="_blank" rel="noopener"><span>🌐 홈페이지 열기</span><span class="arrow">→</span></a>
+            <a class="quick-link" href="https://www.sg-cleanworks.com/admin" target="_blank" rel="noopener"><span>🛠️ 관리자 열기</span><span class="arrow">→</span></a>
+          </div>
           <a class="item-link" href="http://pf.kakao.com/_xkQjrX/chat" target="_blank" rel="noopener">카카오톡 상담 채널 열기 →</a>
         </div>
       </div>
